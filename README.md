@@ -58,7 +58,11 @@ app/ui/admin/           admin sign-in and dashboard
 assets/                 pre-rendered food frames and pictures
 tools/                  the ray tracer that made the assets (not needed to run the app)
 tests/                  python -m unittest discover tests
+website/                showcase website for Vercel (set the root directory to `website`)
 ```
+
+The website's download button uses `BeamAndBloom.exe` from the `download` branch. To build it again:
+`pip install pyinstaller`, then `python tools/build_exe.py`. The .exe keeps its data in `%LOCALAPPDATA%\BeamAndBloom`.
 
 ## Easy things to change
 

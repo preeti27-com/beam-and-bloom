@@ -1,5 +1,6 @@
 """Every setting a beginner may want to change lives in this file."""
 import os
+import sys
 from pathlib import Path
 
 APP_NAME = "Beam & Bloom"
@@ -7,8 +8,11 @@ TAGLINE = "Coffee  •  Brownies  •  Waffles  •  Good Moments"
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+# The .exe unpacks into a temporary folder, so its database lives in the user's own app folder instead.
+DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "BeamAndBloom" if getattr(sys, "frozen", False) else ROOT
 # BEAM_BLOOM_DB lets the tests use a throw-away database file.
-DB_PATH = Path(os.environ.get("BEAM_BLOOM_DB", ROOT / "beam_and_bloom.db"))
+DB_PATH = Path(os.environ.get("BEAM_BLOOM_DB", DATA_DIR / "beam_and_bloom.db"))
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 CURRENCY = "₹"
 

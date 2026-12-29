@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam &amp; Bloom Café App</title>
+<meta name="description" content="A desktop café app for Windows: animated menu, table booking on a floor plan, a live crowd indicator and an owner's dashboard.">
+<meta property="og:title" content="Beam &amp; Bloom Café App">
+<meta property="og:description" content="Coffee, brownies, waffles and a seat you can choose yourself. A desktop café app built in Python.">
+<meta property="og:image" content="share.jpg">
+<meta name="theme-color" content="#2B1810">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="36" height="36">Beam &amp; Bloom</a>
+  <nav aria-label="Sections">
+    <a href="#menu">Menu</a><a href="#app">The app</a><a href="#bloom-hour">Bloom Hour</a>
+  </nav>
+  <a class="btn gold small" href="#download">Download</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" data-act="coffee">
+    <canvas id="drift" aria-hidden="true"></canvas>
+    <p class="ghost" id="ghost" aria-hidden="true">Bloom</p>
+    <div class="hero-text">
+      <h1>A café that pours itself</h1>
+      <p>Beam &amp; Bloom is a desktop café app for Windows. Watch the menu come to life, choose your exact table and see how busy the room is.</p>
+      <p class="row"><a class="btn gold" href="#download">Download for Windows</a><a class="btn ghost-btn" href="#menu">See the menu</a></p>
+    </div>
+    <canvas class="film" id="film" width="640" height="640" role="img" aria-label="Animated coffee being poured into a cup"></canvas>
+    <div class="acts" role="group" aria-label="Choose an animation" id="acts">
+      <button data-film="coffee" aria-pressed="true">Bloom Latte<i></i></button>
+      <button data-film="brownie" aria-pressed="false">Molten Pour<i></i></button>
+      <button data-film="waffle" aria-pressed="false">Strawberry Bloom<i></i></button>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <svg class="drip" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V26C1170 26 1172 70 1150 70S1130 30 1100 30 1080 108 1052 108 1030 34 995 34 975 58 955 58 930 28 890 28 868 92 842 92 820 32 780 32 760 64 738 64 715 26 670 26 650 116 620 116 596 34 555 34 535 72 512 72 490 28 445 28 425 98 398 98 375 32 335 32 315 56 295 56 272 28 230 28 210 104 182 104 160 34 120 34 100 66 78 66 55 26 0 26Z"/></svg>
+    <div class="wrap">
+      <div class="head">
+        <h2>Eighteen good reasons to sit down</h2>
+        <div class="tabs" role="group" aria-label="Menu collection" id="tabs">
+          <button data-cat="coffee" aria-pressed="true">Coffee</button><button data-cat="brownie" aria-pressed="false">Brownies</button><button data-cat="waffle" aria-pressed="false">Waffles</button>
+        </div>
+      </div>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="dip">
+    <div class="wrap two">
+      <div>
+        <h2>Dipped slowly, dripping always</h2>
+        <p>Every cup, brownie and waffle was modelled and lit for this café by a small ray tracer made for the project, then played back frame by frame in Python.</p>
+      </div>
+      <canvas class="film" id="dip" width="600" height="600" role="img" aria-label="A brownie dipped into a bowl of melted chocolate"></canvas>
+    </div>
+  </section>
+
+  <section class="app" id="app">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <article>
+        <img src="img/app-reserve.webp" width="1620" height="930" loading="lazy" alt="Booking screen with dates, time slots and a floor plan of the tables">
+        <div><h3>Choose the exact table</h3><p>Pick a day, a time and a seat on the floor plan. Reserved tables turn grey, and the same table can't be booked twice for one slot. If a slot is full, guests can join the waiting list.</p></div>
+      </article>
+      <article class="flip">
+        <img src="img/app-crowd.webp" width="1620" height="930" loading="lazy" alt="Live crowd screen with the share of seats in use and a chart of today's bookings">
+        <div><h3>Know before you go</h3><p>The crowd level comes from real check-ins and bookings, never from random numbers.</p>
+          <ul class="levels"><li><b style="--w:45%;--c:#5E9C52"></b>Low, below 45%</li><li><b style="--w:79%;--c:#E08A2B"></b>Moderate, 45 to 79%</li><li><b style="--w:100%;--c:#C8412F"></b>High, 80% and above</li></ul></div>
+      </article>
+      <article>
+        <img src="img/app-admin.webp" width="1620" height="930" loading="lazy" alt="Owner's dashboard with occupied seats, today's bookings and peak hours">
+        <div><h3>The owner's side of the counter</h3><p>Behind a password: approve bookings, check guests in and out, change prices and offers, and see the busiest hours.</p></div>
+      </article>
+      <p class="note">The screenshots use sample bookings.</p>
+    </div>
+  </section>
+
+  <section class="hour" id="bloom-hour">
+    <img src="img/cafe.webp" alt="The café interior in morning light, with arched windows and copper lamps" loading="lazy">
+    <div class="wrap">
+      <h2 id="offer">Bloom Hour</h2>
+      <p id="offer-note">Three times a day, one collection costs less.</p>
+      <p class="clock" id="clock" role="timer"></p>
+      <ul id="offers"></ul>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap two">
+      <div>
+        <h2>Bring the café home</h2>
+        <p>One file, about 87 MB. Nothing to install, and no Python needed.</p>
+        <p class="row"><a class="btn dark" href="https://github.com/preeti27-com/beam-and-bloom/raw/download/BeamAndBloom.exe">Download for Windows</a><a class="btn line" href="https://github.com/preeti27-com/beam-and-bloom">See the code</a></p>
+        <p class="phone">On a phone? The app runs on Windows computers, so open this page there to download it.</p>
+      </div>
+      <ol>
+        <li><b>Download and open the file.</b> The first start takes a few seconds.</li>
+        <li><b>If Windows shows a blue warning,</b> it's because the app isn't signed by a paid publisher. The full code is on GitHub. To continue, choose More info, then Run anyway.</li>
+        <li><b>Click Staff at the top right</b> to create the owner's account and open the dashboard.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p class="brand">Beam &amp; Bloom</p><p>Coffee, brownies, waffles, good moments.</p><p>Made with Python, CustomTkinter and SQLite. Bookings are made in the app and stay on that computer.</p></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

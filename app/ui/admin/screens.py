@@ -84,6 +84,8 @@ class Overview(Screen):
         kit.label(self.head, nice_date(self.cafe.clock().date().isoformat()), size=15, color=c.LATTE).pack(side="right")
         top = ctk.CTkFrame(self, fg_color="transparent")
         top.pack(fill="x")
+        numbers = ctk.CTkFrame(top, fg_color="transparent")       # packed first, so a small window never cuts it off
+        numbers.pack(side="right", fill="y")
         gauge = ctk.CTkFrame(top, fg_color=c.COCOA, corner_radius=22)
         gauge.pack(side="left", fill="both", expand=True, padx=(0, 16))
         s = self.app.scale
@@ -105,13 +107,11 @@ class Overview(Screen):
         self.box.pack(side="left")
         self.box.bind("<Return>", lambda e: self.set_seats())
         kit.button(line, "Set occupied", self.set_seats, "gold", height=36, size=13).pack(side="left", padx=8)
-        self.note = kit.label(words, "", size=12, color=c.LATTE, wraplength=250)
+        self.note = kit.label(words, "", size=12, color=c.LATTE, wraplength=216)
         self.note.pack(anchor="w", pady=(6, 0))
-        numbers = ctk.CTkFrame(top, fg_color="transparent")
-        numbers.pack(side="left", fill="both")
         self.tiles = {}
         for i, name in enumerate(("Bookings today", "Awaiting approval", "Guests expected", "On waiting list")):
-            tile = kit.panel(numbers, width=172, height=98)
+            tile = kit.panel(numbers, width=156, height=98)
             tile.grid(row=i // 2, column=i % 2, padx=6, pady=6)
             tile.pack_propagate(False)
             value = kit.label(tile, "0", "display", 34, height=40)
